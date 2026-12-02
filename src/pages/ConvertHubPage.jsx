@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, BadgeCheck, Cpu, FileImage, FileText, Image as ImageIcon, ShieldCheck } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Cpu, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import { Hero, MetricBadge, SeoSection } from '../components/shared/index.js'
@@ -14,17 +14,6 @@ import { getSeoContent } from '../data/seoContent.js'
 import { formatBytes } from '../utils/format.js'
 
 const content = getSeoContent('convert')
-
-const ICONS = {
-  'to-jpg': ImageIcon,
-  'to-png': ImageIcon,
-  'to-webp': ImageIcon,
-  'to-pdf': FileText,
-  'from-pdf': FileImage,
-  'heic-v2': ImageIcon,
-  'svg-v2': ImageIcon,
-  'avif-v2': ImageIcon,
-}
 
 function scrollTo(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -98,21 +87,11 @@ export default function ConvertHubPage() {
 
           <div className="mt-space-lg grid gap-gutter sm:grid-cols-2 lg:grid-cols-4">
             {visibleTools.map((tool) => {
-              const Icon = ICONS[tool.id] || ImageIcon
               const body = (
                 <>
-                  <div className="flex items-start justify-between gap-space-sm">
-                    <span className={`flex h-9 w-9 items-center justify-center rounded-control ${tool.tone === 'success' ? 'bg-primary-tint text-primary' : tool.tone === 'muted' ? 'bg-surface-muted text-text-subtle' : 'bg-secondary-tint text-secondary'}`}>
-                      <Icon size={18} strokeWidth={2} aria-hidden="true" />
-                    </span>
-                    <MetricBadge tone={tool.tone === 'success' ? 'success' : tool.tone === 'muted' ? 'neutral' : 'format'}>
-                      {tool.badge}
-                    </MetricBadge>
-                  </div>
-                  <h3 className="mt-space-md font-headline-sm text-text">{tool.title}</h3>
+                  <h3 className="font-headline-sm text-text">{tool.title}</h3>
                   <p className="mt-space-xs min-h-[3.5rem] font-body-sm text-text-muted">{tool.description}</p>
-                  <div className="mt-space-md flex items-center justify-between border-t border-border pt-space-sm">
-                    <span className="font-label-sm uppercase tracking-wide text-text-subtle">{tool.micro}</span>
+                  <div className="mt-space-md flex justify-end border-t border-border pt-space-sm">
                     <ArrowRight size={16} className="text-primary" aria-hidden="true" />
                   </div>
                 </>

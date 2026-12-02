@@ -84,7 +84,7 @@ for (const guide of guides) {
 }
 
 if (siteUrl) {
-  const paths = ['/', '/crop-image', '/compress', '/passport-size', '/convert', '/convert-to-jpg', '/convert-to-png', '/convert-to-webp', '/image-to-pdf', '/pdf-to-images', '/blog/', ...guides.map((guide) => url(guide.slug))]
+  const paths = ['/', '/crop-image', '/compress', '/passport-size', '/convert', '/convert-to-jpg', '/convert-to-png', '/convert-to-webp', '/image-to-pdf', '/pdf-to-images', '/convert-heic', '/convert-svg', '/convert-to-avif', '/blog/', ...guides.map((guide) => url(guide.slug))]
   await writeFile(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((item) => `<url><loc>${esc(siteUrl + item)}</loc></url>`).join('')}</urlset>`)
 }
 await writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${siteUrl ? `Sitemap: ${siteUrl}/sitemap.xml\n` : ''}`)
