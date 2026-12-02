@@ -1,0 +1,15 @@
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;src:url('/blog/assets/dm-sans-latin-400-normal.woff2') format('woff2');font-display:swap}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:600;src:url('/blog/assets/dm-sans-latin-600-normal.woff2') format('woff2');font-display:swap}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;src:url('/blog/assets/jetbrains-mono-latin-500-normal.woff2') format('woff2');font-display:swap}
+.header{z-index:40;background:rgba(255,255,255,.95);border-color:rgba(235,231,236,.7);box-shadow:0 1px 8px rgba(24,24,27,.04);backdrop-filter:blur(8px)}
+.header-inner{height:64px;min-height:0;max-width:none;margin:0;padding:0 16px;gap:16px;flex-wrap:nowrap}
+.header .logo{flex-shrink:0;min-width:0}.header .logo img{width:190px;max-width:55vw;height:auto}
+.header nav{gap:4px;flex-wrap:nowrap}.header nav a{font-family:"DM Sans",sans-serif;font-size:13px;line-height:16px;font-weight:600;letter-spacing:.01em;color:#52525b;padding:6px 14px;border-radius:8px;text-decoration:none;transition:background-color .15s,color .15s}
+.header nav a:hover{background:#f0edf1;color:#18181b}.header nav a[aria-current]{background:#005137;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.header .desktop-nav{display:none;width:auto;overflow:visible;padding:0}.header .mobile-nav{display:flex;overflow-x:auto;border-top:1px solid #ebe7ec;padding:8px 16px;width:100%}.header .mobile-nav a{font-size:12px}
+.privacy-pill{display:none;align-items:center;gap:6px;border-radius:9999px;background:#f0edf1;padding:6px 14px;color:#006948;font:500 12px/16px "JetBrains Mono",monospace;white-space:nowrap}
+.footer{display:block;padding:24px 16px}.footer-inner{display:flex;max-width:1280px;margin:auto;align-items:center;justify-content:space-between;gap:16px;flex-direction:column}.footer-brand{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;text-align:center}.footer-brand img{width:155px;height:auto}.footer-brand span{font:400 13px/18px "DM Sans",sans-serif;color:#52525b}.footer nav{justify-content:center;gap:16px}.footer nav a{font:600 13px/16px "DM Sans",sans-serif;letter-spacing:.01em;color:#52525b}
+@media(min-width:640px){.header .logo img{width:220px}}
+@media(min-width:768px){.header-inner{padding:0 32px}.footer{padding-left:32px;padding-right:32px}.footer-inner{flex-direction:row}.footer-brand{justify-content:flex-start;text-align:left}}
+@media(min-width:1024px){.header .desktop-nav{display:flex}.header .mobile-nav{display:none}}
+@media(min-width:1280px){.privacy-pill{display:inline-flex}}

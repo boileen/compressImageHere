@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-canvas font-body-md text-body-md text-text antialiased;
+    overscroll-behavior: none;
+  }
+
+  ::selection {
+    @apply bg-primary-tint text-primary-hover;
+  }
+
+  :focus-visible {
+    outline: 2px solid #006948;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Token typography scales matching studio_precision/DESIGN.md; utilities override cleanly */
+  .font-display {
+    font-size: 44px;
+    line-height: 52px;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+
+  .font-display-mobile {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .font-headline-lg {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .font-headline-lg-mobile {
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .font-headline-md {
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+
+  .font-headline-sm {
+    font-size: 17px;
+    line-height: 24px;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+
+  .font-body-lg {
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.005em;
+    font-weight: 400;
+  }
+
+  .font-body-md {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+  }
+
+  .font-body-sm {
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 400;
+  }
+
+  .font-label-md {
+    font-size: 13px;
+    line-height: 16px;
+    letter-spacing: 0.01em;
+    font-weight: 600;
+  }
+
+  .font-label-sm {
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 0.02em;
+    font-weight: 600;
+  }
+
+  .font-metric,
+  .font-metric-lg {
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+
+  .font-metric-md {
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+  }
+
+  .font-metric-sm {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+  }
+}
+
+@layer utilities {
+  .no-spin::-webkit-inner-spin-button,
+  .no-spin::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .no-spin {
+    -moz-appearance: textfield;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
